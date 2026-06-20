@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Soyloo</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#050816;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+filter:brightness(.35);
+z-index:-1;
+}
+
+.page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+h1{
+font-size:4rem;
+text-shadow:0 0 20px #fff;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:1.1rem;
+cursor:pointer;
+background:white;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-15px);}
+}
+
+.hidden{
+display:none;
+}
+
+.slider{
+position:relative;
+width:90%;
+max-width:500px;
+}
+
+.slider img{
+width:100%;
+height:550px;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,255,255,.4);
+}
+
+.caption{
+margin-top:15px;
+font-size:1.5rem;
+}
+
+.message{
+max-width:700px;
+font-size:1.5rem;
+line-height:1.8;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 6s linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.final{
+font-size:4rem;
+color:#ffd700;
+text-shadow:0 0 30px gold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="page" id="welcome">
+
+<h1>A Special Gift For Soyloo ✨</h1>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p>Бэлгээ нээхийн тулд дарна уу</p>
+
+</div>
+
+<div class="page hidden" id="gallery">
+
+<div class="slider">
+<img id="slide" src="img1.jpg">
+</div>
+
+<div class="caption" id="caption">
+👶 Бага нас
+</div>
+
+</div>
+
+<div class="page hidden" id="messagePage">
+
+<div class="message">
+
+<h1>🎂 Happy Birthday Soyloo 🎂</h1>
+
+<br>
+
+Чиний амьдралын аялал үнэхээр гайхалтай.
+
+Жижигхэн өхөөрдөм охиноос өнөөдрийн үзэсгэлэнтэй,
+ухаалаг, мөрөөдөлтэй бүсгүй болтлоо өссөн замнал чинь бахархмаар. ✨
+
+Өнөөдөр зөвхөн төрсөн өдөр биш,
+чиний инээмсэглэл дэлхийг илүү гэрэлтэй болгож ирсэн
+бас нэгэн жилийн эхлэл юм.
+
+Аз жаргал,
+амжилт,
+эрүүл энх,
+хайр дүүрэн он жилүүд чамайг үргэлж дагах болтугай. ❤️
+
+</div>
+
+<button onclick="finishShow()">
+Next ✨
+</button>
+
+</div>
+
+<div class="page hidden" id="finalPage">
+
+<div class="final">
+🎉 HAPPY BIRTHDAY SOYLOO 🎉
+</div>
+
+<h2 style="margin-top:30px">
+May all your dreams come true ❤️
+</h2>
+
+</div>
+
+<script>
+
+const images=[
+"img1.jpg",
+"img2.jpg",
+"img3.jpg"
+];
+
+const captions=[
+"👶 Бага нас",
+"🎓 Сургуулийн үе",
+"✨ Өнөөдөр"
+];
+
+let i=0;
+
+function openGift(){
+
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("gallery").classList.remove("hidden");
+
+const slide=document.getElementById("slide");
+const caption=document.getElementById("caption");
+
+let interval=setInterval(()=>{
+
+i++;
+
+if(i>=images.length){
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+document.getElementById("gallery").classList.add("hidden");
+document.getElementById("messagePage").classList.remove("hidden");
+
+},1500);
+
+return;
+}
+
+slide.src=images[i];
+caption.innerText=captions[i];
+
+},3000);
+
+}
+
+function finishShow(){
+
+document.getElementById("messagePage").classList.add("hidden");
+document.getElementById("finalPage").classList.remove("hidden");
+
+for(let i=0;i<120;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML=Math.random()>0.5?"❤️":"✨";
+
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(Math.random()*4+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
